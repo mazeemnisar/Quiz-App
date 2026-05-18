@@ -8,6 +8,8 @@ const StartQuiz = ({ questions, exitQuiz }) => {
 
   const [result, setresult] = useState(false);
 
+  const [check, setcheck] = useState(false);
+
   const quiz = questions[question];
 
   const Answer = (option) => {
@@ -16,21 +18,27 @@ const StartQuiz = ({ questions, exitQuiz }) => {
     updated[question] = option;
 
     setAnswers(updated);
+
+    setcheck(true);
   };
 
   const next = () => {
     setquestion(question + 1);
+
+    setcheck(false);
   };
 
   const previous = () => {
     setquestion(question - 1);
+
+    setcheck(false);
   };
 
   const Score = () => {
     let score = 0;
 
     questions.forEach((item, index) => {
-      if (Answers[index] === item.correctAnswer) {
+      if (Answers[index] === item.options[item.correctAnswer]) {
         score++;
       }
     });
@@ -50,6 +58,8 @@ const StartQuiz = ({ questions, exitQuiz }) => {
           setquestion(0);
 
           setAnswers([]);
+
+          setcheck(false);
         }}
       />
     );
@@ -72,12 +82,18 @@ const StartQuiz = ({ questions, exitQuiz }) => {
 
         <div className="options">
           {quiz?.options.map((option, index) => {
-            const select = Answers[question] === option;
+            const isCorrect = index === quiz.correctAnswer;
+
+           const isSelected = Answers[question] === option;
 
             return (
               <button
                 key={index}
-                className={`btn7 ${select ? "selected" : ""}`}
+                className={`
+                    btn7
+                    ${check && isCorrect ? "right" : ""}
+                    ${check && isSelected && !isCorrect ? "wrong" : ""}
+                  `}
                 onClick={() => Answer(option)}
               >
                 {option}

@@ -13,9 +13,7 @@ const Quiz = () => {
   });
 
   const [showForm, setShowForm] = useState(false);
-
   const [quizStarted, setQuizStarted] = useState(false);
-
   useEffect(() => {
     localStorage.setItem("questions", JSON.stringify(questions));
   }, [questions]);
@@ -29,7 +27,11 @@ const Quiz = () => {
   const startQuiz = () => {
     setQuizStarted(true);
   };
+  const clearQuestions = () => {
+    setQuestions([]);
 
+    localStorage.removeItem("questions");
+  };
   if (quizStarted) {
     return (
       <StartQuiz questions={questions} exitQuiz={() => setQuizStarted(false)} />
@@ -51,6 +53,11 @@ const Quiz = () => {
           <button className="btn2" onClick={startQuiz}>
             Start Quiz
           </button>
+          {questions.length > 0 && (
+            <button className="clear-btn" onClick={clearQuestions}>
+               Clear all
+            </button>
+          )}
         </div>
       </div>
 

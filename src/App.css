@@ -174,7 +174,7 @@ body {
 
 .cancel {
   border: none;
-  background-color: transparent;
+  background-color: white;
   font-size: 18px;
   cursor: pointer;
 }
@@ -358,3 +358,24 @@ body {
 }
 
 
+.clear-btn {
+  border: none;
+  background-color: white;
+  font-size: 17px;
+  cursor: pointer;
+  margin-left: 18px;
+  color: black;
+}
+
+.clear-btn:hover {
+  color: blue;
+}
+.right {
+  border: 2px solid gray;
+  background-color: white;
+}
+
+.wrong {
+  border: 2px solid red;
+  background-color: white;
+}

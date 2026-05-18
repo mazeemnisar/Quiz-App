@@ -18,7 +18,10 @@ const AddQuestion = ({ addQuestion, closeForm }) => {
 
     const newQuestion = {
       question,
+
       options,
+
+      correctAnswer: answer,
     };
 
     addQuestion(newQuestion);
@@ -48,7 +51,7 @@ const AddQuestion = ({ addQuestion, closeForm }) => {
         </div>
 
         <div className="input">
-          <label>Options</label>
+          <label>Answer Options[Select the Correct One]</label>
 
           {options.map((option, index) => (
             <div className="option" key={index}>
